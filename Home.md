@@ -126,3 +126,24 @@ Sample 2 with output temp-table
 
 More samples can be found in OPA tests
 
+## Technical details
+
+#### Field type mapping
+
+    Progress data | Default Java data      | Alternative Java    | Remarks
+    type          | types (if datatype not | data types          |
+                  | specified)             | (datatype required) |
+    --------------+------------------------+---------------------+-------------------------------------
+    DECIMAL       | BigDecimal             |                     |
+    INTEGER       | Integer, int           |                     | for int null will be converted 0
+    INT64         | Long, long             |                     | for long null will be converted 0
+    CHARACTER     | String, enum           |                     | for enum "" and null will be converted to null,
+                  |                        |                     |   but if not null - then value must be one of enum items (otherwise exception will be thrown)
+    LOGICAL       | Boolean, boolean       |                     | for boolean null will be converted to false
+    DATETIME      | Date                   |                     | Warn: Java date by default maps to Progress datetime (both are with time)
+    DATE          |                        | Date                |
+    DATETIMETZ    |                        | Date                |
+    BLOB          |                        | byte[]              | in tt
+    CLOB          |                        | String              | in tt
+    LONGCHAR      |                        | String              | in params
+    MEMPTR        |                        | byte[]              | in params
