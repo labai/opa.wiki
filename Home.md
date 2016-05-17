@@ -31,7 +31,7 @@ It is required to add dependency in pom.xml, to use OPA:
     <dependency>
         <groupId>com.github.labai</groupId>
         <artifactId>opa</artifactId>
-        <version>1.1.1</version>
+        <version>1.1.2</version>
     </dependency>
 
 Also `o4glrt.jar` from OpenEdge install dir must be accessible. I recommend to add it as artifact into you maven repository and use as dependency in pom.xml (e.g. `mvn install:install-file -Dfile=o4glrt.jar -DgroupId=com.progress.openedge -DartifactId=o4glrt -Dversion=10.1B03 -Dpackaging=jar`)
