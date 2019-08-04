@@ -36,6 +36,8 @@ It is required to add dependency in pom.xml, to use OPA:
 
 Also `o4glrt.jar` from OpenEdge install dir must be accessible. I recommend to add it as artifact into you maven repository and use as dependency in pom.xml (e.g. `mvn install:install-file -Dfile=o4glrt.jar -DgroupId=com.progress.openedge -DartifactId=o4glrt -Dversion=10.1B03 -Dpackaging=jar`)
 
+For using with OpenEdge PAS 12.0 see in 
+[Opa-On-PAS-v12](Opa-On-PAS-v12)
 
 ### Samples
 
